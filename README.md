@@ -2,156 +2,259 @@
 
 ## Project Overview
 
-This project focuses on predicting house prices using a Linear Regression machine learning model.
+This project implements an end-to-end machine learning system for predicting residential house sale prices using Linear Regression.
 
-The model is trained using the Kaggle House Prices dataset and uses important house-related features such as lot area, overall quality, year built, living area, neighborhood, and basement area.
+The project uses the Kaggle House Prices - Advanced Regression Techniques dataset, which contains detailed information about residential properties in Ames, Iowa.
 
-The main goal of the project is to demonstrate the complete machine learning workflow, starting from loading and understanding the data and ending with model evaluation and visualization.
+The complete workflow includes:
+
+- Loading the dataset
+- Exploratory data analysis
+- Dataset inspection
+- Missing-value analysis
+- Duplicate detection
+- Target-variable analysis
+- Feature correlation analysis
+- Numerical and categorical feature identification
+- Data preprocessing
+- Missing-value imputation
+- Feature scaling
+- One-Hot Encoding
+- Train-validation splitting
+- Linear Regression model training
+- Model evaluation
+- Residual analysis
+- Actual-vs-predicted analysis
+- Final model training
+- Test-set prediction
+- Submission file generation
+- Model serialization
+
+The final Linear Regression model is saved using Joblib and can be reused for future predictions.
+
+---
 
 ## Objective
 
-The objective of this project is to build a regression model that can predict the sale price of a house based on selected property features.
-
-The project follows these main steps:
-
-* Load the dataset
-* Explore and understand the data
-* Check missing values and duplicate records
-* Select relevant features
-* Handle categorical data using One-Hot Encoding
-* Split the dataset into training and testing sets
-* Train a Linear Regression model
-* Predict house prices
-* Evaluate the model using RMSE and R² Score
-* Visualize the relationship between features and house prices
-* Compare actual and predicted prices
-
-## Dataset
-
-The project uses the House Prices: Advanced Regression Techniques dataset from Kaggle.
-
-Dataset:
-House Prices - Advanced Regression Techniques
-
-The training dataset contains 1,460 records and 81 columns, including the target variable `SalePrice`.
-
-The Kaggle test dataset contains 1,459 records and does not contain the actual `SalePrice` values.
-
-For this project, the Kaggle training dataset was divided into an 80% training set and a 20% testing set so that the model could be evaluated using actual house prices.
-
-## Features Used
-
-The following six features were selected for the Linear Regression model:
-
-* `LotArea` - Lot size in square feet
-* `OverallQual` - Overall material and finish quality of the house
-* `YearBuilt` - Original construction year
-* `GrLivArea` - Above-ground living area
-* `Neighborhood` - Physical location within Ames city limits
-* `TotalBsmtSF` - Total basement area
+The primary objective of this project is to build a regression model capable of predicting house sale prices from property characteristics.
 
 The target variable is:
 
-* `SalePrice` - Sale price of the house
+`SalePrice`
 
-## Technologies Used
+The model learns relationships between house characteristics such as:
 
-* Python 3.x
-* NumPy
-* Pandas
-* Matplotlib
-* Seaborn
-* Scikit-Learn
-* Google Colab
-* Git and GitHub
+- Overall quality
+- Living area
+- Basement area
+- Garage information
+- Year built
+- Neighborhood
+- Lot area
+- Number of rooms
+- Bathrooms
+- Exterior characteristics
+- Property condition
+- Sale information
 
-## Data Preprocessing
+and the final sale price of the property.
 
-The selected numerical and categorical features were processed using a Scikit-Learn preprocessing pipeline.
+---
 
-Numerical features were handled using median imputation.
+## Dataset
 
-The categorical `Neighborhood` feature was converted into numerical features using One-Hot Encoding.
+The project uses the:
 
-The preprocessing and model training steps were combined into a Scikit-Learn Pipeline to ensure that the same preprocessing process is consistently applied during training and prediction.
+**House Prices - Advanced Regression Techniques**
 
-## Model
+dataset from Kaggle.
 
-The machine learning algorithm used in this project is Linear Regression.
+The dataset contains information about residential properties in Ames, Iowa.
 
-The dataset was divided as follows:
+### Training Dataset
 
-* Training data: 80%
-* Testing data: 20%
-* Random state: 42
+The original training dataset contains:
 
-The model was trained using the training portion of the dataset and evaluated on the unseen testing portion.
+- Rows: 1,460
+- Columns: 81
+- Features before encoding: 79
+- Target variable: `SalePrice`
 
-## Model Performance
+### Kaggle Test Dataset
 
-The final baseline Linear Regression model achieved the following results:
+The Kaggle test dataset contains:
 
-| Metric   |    Result |
-| -------- | --------: |
-| RMSE     | 36,567.38 |
-| R² Score |    0.8257 |
+- Rows: 1,459
+- Columns: 80
+- Features before encoding: 79
 
-The R² score of 0.8257 indicates that the model explains approximately 82.57% of the variation in house sale prices in the test dataset.
+The Kaggle test dataset does not contain the actual `SalePrice` values.
 
-The RMSE represents the typical magnitude of prediction error in the same unit as the target house price.
+Therefore, the original training dataset was divided into:
 
-## Visualizations
+- 80% training data
+- 20% validation data
 
-The project includes several visualizations to better understand the dataset and model performance:
+This validation split was used to evaluate the model using known `SalePrice` values.
 
-* Sale price and feature relationships
-* GrLivArea vs SalePrice
-* LotArea vs SalePrice
-* OverallQual vs SalePrice
-* Correlation heatmap
-* Actual vs Predicted SalePrice
-* Residual plot
+---
 
-These visualizations help identify relationships between the input features and house prices and provide a visual understanding of the model's prediction performance.
+## Target Variable
 
-## Project Structure
+The target variable is:
+
+`SalePrice`
+
+`SalePrice` represents the final sale price of each residential property.
+
+### SalePrice Statistics
+
+| Statistic | Value |
+|---|---:|
+| Count | 1,460 |
+| Mean | 180,921.20 |
+| Standard Deviation | 79,442.50 |
+| Minimum | 34,900 |
+| 25th Percentile | 129,975 |
+| Median | 163,000 |
+| 75th Percentile | 214,000 |
+| Maximum | 755,000 |
+
+There are no missing values in the `SalePrice` column.
+
+---
+
+## Dataset Inspection
+
+The dataset contains:
+
+- 1,460 training records
+- 1,459 test records
+- 79 original input features
+- 1 target variable
+- 36 numerical features
+- 43 categorical features
+
+No duplicate rows were found in the training dataset.
+
+Duplicate rows:
+
+`0`
+
+Missing values were identified and handled through the preprocessing pipeline.
+
+---
+
+## Missing Values
+
+Several columns contain missing values.
+
+The columns with the highest number of missing values include:
+
+| Feature | Missing Values | Missing Percentage |
+|---|---:|---:|
+| PoolQC | 1,453 | 99.52% |
+| MiscFeature | 1,406 | 96.30% |
+| Alley | 1,369 | 93.77% |
+| Fence | 1,179 | 80.75% |
+| MasVnrType | 872 | 59.73% |
+| FireplaceQu | 690 | 47.26% |
+| LotFrontage | 259 | 17.74% |
+| GarageQual | 81 | 5.55% |
+| GarageFinish | 81 | 5.55% |
+| GarageType | 81 | 5.55% |
+
+Additional missing values occur in several basement, garage, masonry, and electrical-related features.
+
+Instead of manually modifying the dataset, missing values are handled automatically through the Scikit-Learn preprocessing pipeline.
+
+---
+
+## Feature Analysis
+
+Several features show strong relationships with `SalePrice`.
+
+### Top Positive Correlations
+
+| Feature | Correlation with SalePrice |
+|---|---:|
+| OverallQual | 0.790982 |
+| GrLivArea | 0.708624 |
+| GarageCars | 0.640409 |
+| GarageArea | 0.623431 |
+| TotalBsmtSF | 0.613581 |
+| 1stFlrSF | 0.605852 |
+| FullBath | 0.560664 |
+| TotRmsAbvGrd | 0.533723 |
+| YearBuilt | 0.522897 |
+| YearRemodAdd | 0.507101 |
+
+`OverallQual` has the strongest positive correlation with `SalePrice` among the original numerical features.
+
+### Selected Feature Analysis
+
+The project also analyzes important individual features including:
+
+- `LotArea`
+- `OverallQual`
+- `YearBuilt`
+- `GrLivArea`
+- `Neighborhood`
+- `TotalBsmtSF`
+
+These features are used for exploratory analysis and visualization.
+
+The final Linear Regression model, however, uses the complete set of 79 original input features rather than only these six features.
+
+---
+
+## Features Used by the Model
+
+The model uses:
+
+- 36 numerical features
+- 43 categorical features
+
+Total:
+
+**79 original input features**
+
+### Numerical Features
 
 ```text
-House_Price_Prediction_Linear_Regression/
-│
-├── House_Price_Prediction_Linear_Regression.ipynb
-├── README.md
-└── .gitignore
-```
-
-The dataset files are not included in the repository. They can be downloaded from the Kaggle competition page.
-
-## How to Run the Project
-
-### Option 1: Google Colab
-
-1. Open the notebook in Google Colab.
-2. Download the Kaggle House Prices dataset.
-3. Upload `train.csv` and `test.csv` to the Colab environment.
-4. Run the notebook cells sequentially.
-5. Review the model evaluation metrics and visualizations.
-
-### Option 2: Local Environment
-
-Install the required Python libraries:
-
-```bash
-pip install numpy pandas matplotlib seaborn scikit-learn
-```
-
-Place the dataset files in the appropriate project directory and run the notebook using Jupyter Notebook, JupyterLab, or VS Code.
-
-## Conclusion
-
-This project demonstrates a complete machine learning regression workflow for house price prediction.
-
-A Linear Regression model was trained using six selected house-related features. Categorical data was handled using One-Hot Encoding, while the data was divided into training and testing sets for proper evaluation.
-
-The model achieved an RMSE of 36,567.38 and an R² score of 0.8257 on the test dataset.
-
-The project provides a simple and interpretable baseline for house price prediction while demonstrating important machine learning concepts including data preprocessing, feature selection, model training, evaluation, and visualization.
+MSSubClass
+LotFrontage
+LotArea
+OverallQual
+OverallCond
+YearBuilt
+YearRemodAdd
+MasVnrArea
+BsmtFinSF1
+BsmtFinSF2
+BsmtUnfSF
+TotalBsmtSF
+1stFlrSF
+2ndFlrSF
+LowQualFinSF
+GrLivArea
+BsmtFullBath
+BsmtHalfBath
+FullBath
+HalfBath
+BedroomAbvGr
+KitchenAbvGr
+TotRmsAbvGrd
+Fireplaces
+GarageYrBlt
+GarageCars
+GarageArea
+WoodDeckSF
+OpenPorchSF
+EnclosedPorch
+3SsnPorch
+ScreenPorch
+PoolArea
+MiscVal
+MoSold
+YrSold
