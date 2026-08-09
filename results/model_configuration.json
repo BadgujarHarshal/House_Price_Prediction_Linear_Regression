@@ -1,0 +1,30 @@
+{
+    "project": "House Price Prediction",
+    "dataset": "Kaggle House Prices - Ames Housing",
+    "algorithm": "Linear Regression",
+    "preprocessing": {
+        "numeric": [
+            "Median imputation",
+            "StandardScaler"
+        ],
+        "categorical": [
+            "Most frequent imputation",
+            "OneHotEncoder",
+            "handle_unknown=ignore"
+        ]
+    },
+    "validation_strategy": "80/20 train-validation split",
+    "random_state": 42,
+    "target": "SalePrice",
+    "metrics": {
+        "MAE": 18287.69862268414,
+        "RMSE": 29473.873055291337,
+        "R2": 0.8867441658393297,
+        "Log_MAE": 0.11390789235974348,
+        "Log_RMSE": 0.18677346533816583,
+        "Log_R2": 0.8130639164489293
+    },
+    "training_rows": 1460,
+    "validation_rows": 292,
+    "test_rows": 1459
+}

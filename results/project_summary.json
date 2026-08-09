@@ -1,0 +1,20 @@
+{
+    "project": "House Price Prediction using Linear Regression",
+    "dataset": "Kaggle House Prices",
+    "training_rows": 1460,
+    "training_features_before_encoding": 79,
+    "test_rows": 1459,
+    "numeric_features": 36,
+    "categorical_features": 43,
+    "validation_size": 0.2,
+    "random_state": 42,
+    "model": "Linear Regression",
+    "mae": 18287.6986,
+    "rmse": 29473.8731,
+    "r2_score": 0.8867,
+    "log_mae": 0.1139,
+    "log_rmse": 0.1868,
+    "log_r2_score": 0.8131,
+    "model_file": "/content/model/house_price_linear_regression.joblib",
+    "prediction_file": "/content/results/house_price_predictions.csv"
+}
